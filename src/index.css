@@ -1,0 +1,74 @@
+@import url("https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Roboto&display=swap");
+@import "tailwindcss";
+@theme {
+  /* Breakpoints */
+  --breakpoint-sm: 250px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+
+  /* Colors */
+  --color-brown: #53423e;
+  --color-lightBrown: #645550;
+  --color-darkBrown: #2c2523;
+  --color-black: #1e1917;
+  --color-white: #f1e1d9;
+  --color-cyan: #15d1e9;
+  --color-lightCyan: #88e5f0;
+  --color-darkCyan: #009fb3;
+  --color-orange: #fb9718;
+  --color-lightOrange: #fac27b;
+  --color-darkOrange: #d28422;
+  --color-grey: #626965;
+  --color-lightGrey: #978580;
+  --color-darkGrey: #3f4441;
+  --color-darkGreen: #0a400c;
+
+  /* Font Families */
+  --font-body: "Manufacturing Consent", system-ui;
+  --font-special: "Nunito", sans-serif;
+  --font-roboto: "Roboto", sans-serif;
+
+  /* Box Shadows */
+  --shadow-cyanShadow: 0px 0px 20px 0px rgba(94, 206, 220, 0.5);
+  --shadow-cyanBigShadow: 10px 10px 1000px 500px rgba(94, 206, 220, 0.3);
+  --shadow-cyanMediumShadow: 10px 10px 200px 150px rgba(94, 206, 220, 0.5);
+  --shadow-orangeBigShadow: 10px 10px 10000px 500px rgba(240, 169, 79, 0.3);
+  --shadow-orangeMediumShadow: 10px 10px 2000px 150px rgba(240, 169, 79, 0.5);
+
+  /* Green Shadows */
+--shadow-greenShadow: 0px 0px 20px 0px rgba(102, 255, 102, 0.5); /* Soft glow */
+--shadow-greenBigShadow: 10px 10px 1000px 500px rgba(102, 255, 102, 0.3); /* Huge outer glow */
+--shadow-greenMediumShadow: 10px 10px 200px 150px rgba(102, 255, 102, 0.5); /* Medium depth glow */
+
+}
+
+/* Optional: Define custom utilities for box-shadow */
+@utility shadow-cyanShadow {
+  box-shadow: var(--shadow-cyanShadow);
+}
+@utility shadow-cyanBigShadow {
+  box-shadow: var(--shadow-cyanBigShadow);
+}
+@utility shadow-cyanMediumShadow {
+  box-shadow: var(--shadow-cyanMediumShadow);
+}
+@utility shadow-orangeBigShadow {
+  box-shadow: var(--shadow-orangeBigShadow);
+}
+@utility shadow-orangeMediumShadow {
+  box-shadow: var(--shadow-orangeMediumShadow);
+}
+@utility shadow-orangeMediumShadow {
+  box-shadow: var(--shadow-orangeMediumShadow);
+}
+@utility shadow-greenMediumShadow {
+  box-shadow: var(--shadow-greenMediumShadow);
+}
+
+
+body {
+  @apply bg-gradient-to-b from-[#0f0f0f] to-[#1e1e1e] text-white;
+}
