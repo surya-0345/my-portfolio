@@ -3,8 +3,8 @@ import NavbarMain from "./components/Navbar/NavbarMain";
 import HeroMain from "./components/heroSection/HeroMain";
 import SubHeroTxt from "./components/heroSection/subHeroTxt";
 import SkillsMain from "./components/skills/SkillsMain";
+import ExperienceMain from "./components/experience/ExperienceMain";
 import ProjectsMain from "./components/projects/ProjectsMain";
-import CertificatesMain from "./components/certificates/CertificatesMain";
 import ContactMain from "./components/contactMe/ContactMain";
 import ResumeMain from "./components/resume/ResumeMain";
 import Footer from "./components/footer/Footer";
@@ -18,16 +18,14 @@ const App = () => {
       <SubHeroTxt />
       <AboutMain />
       <SkillsMain />
-      <CertificatesMain/>
+      <ExperienceMain />
       <ProjectsMain />
       <ResumeMain />
       <ContactMain />
-      <Footer/>
-      
-      {/* <HelperspaceSection /> */}
-      
+      <Footer />
     </main>
   );
 };
 
 export default App;
+

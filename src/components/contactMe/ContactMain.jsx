@@ -1,79 +1,68 @@
-import React, { useRef } from "react";
-import emailjs from "@emailjs/browser";
+import React from "react";
+import { motion } from "framer-motion";
+import ContactText from "./ContactText";
+import ContactInfo from "./ContactInfo";
+import ContactForm from "./ContactForm";
 
 const ContactMain = () => {
-  const form = useRef();
-
-  const sendEmail = (e) => {
-    e.preventDefault();
-
-    emailjs
-      .sendForm(
-        "service_q2jtcgk",    // service ID
-        "template_nx1gnpi",   // template ID
-        form.current,
-        "SVf9zHRUUvQojnMfH"     // public key
-      )
-      .then(
-        (result) => {
-          alert("✅ Message sent successfully!");
-          form.current.reset();
-        },
-        (error) => {
-          alert("❌ Failed to send message.");
-          console.error(error);
-        }
-      );
-  };
-
   return (
-    <section id="contact" className="py-24 px-6 bg-[#1a1a1f] text-white">
-      <div className="max-w-4xl mx-auto">
-        <h2 className="text-4xl font-bold text-center text-[#01ff99] mb-10">
-          📬 Contact Me
-        </h2>
+    <section
+      id="contact"
+      className="relative bg-[#080B0A] pt-10 md:pt-12 lg:pt-14 pb-8 md:pb-10 lg:pb-12 px-4 sm:px-6 md:px-8 overflow-hidden select-none scroll-mt-24"
+    >
+      {/* Background Subtle Depth Watermark '07' */}
+      <div
+        className="absolute top-16 right-6 text-[14rem] md:text-[20rem] font-mono font-extrabold text-white/[0.018] pointer-events-none select-none -z-0 leading-none"
+        aria-hidden="true"
+      >
+        07
+      </div>
 
-        <form ref={form} onSubmit={sendEmail} className="space-y-6 bg-white/5 p-8 rounded-2xl">
-          <div>
-            <label className="block text-[#0cee94] mb-1">Your Name</label>
-            <input
-              type="text"
-              name="user_name"
-              required
-              placeholder="Your name"
-              className="w-full px-4 py-2 bg-black/30 border border-cyan-400/10 rounded-lg text-white"
-            />
-          </div>
+      {/* Subtle Ambient Emerald Lighting */}
+      <div
+        className="absolute top-1/2 right-0 w-[500px] h-[500px] rounded-full opacity-30 blur-[150px] pointer-events-none -z-0"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(46, 230, 166, 0.12) 0%, transparent 70%)",
+        }}
+      />
 
-          <div>
-            <label className="block text-[#0cee94] mb-1">Your Email</label>
-            <input
-              type="email"
-              name="user_email"
-              required
-              placeholder="Your email"
-              className="w-full px-4 py-2 bg-black/30 border border-cyan-400/10 rounded-lg text-white"
-            />
-          </div>
+      {/* Main Section Inner Container */}
+      <div className="relative z-10 w-full max-w-[1240px] mx-auto flex flex-col gap-10 md:gap-14">
+        {/* Section Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.7 }}
+        >
+          <ContactText />
+        </motion.div>
 
-          <div>
-            <label className="block text-[#0cee94] mb-1">Message</label>
-            <textarea
-              name="message"
-              rows="5"
-              required
-              placeholder="Type your message"
-              className="w-full px-4 py-2 bg-black/30 border border-cyan-400/10 rounded-lg text-white"
-            ></textarea>
-          </div>
-
-          <button
-            type="submit"
-            className="w-full bg-gradient-to-r from-emerald-500 to-green-600 hover:bg-cyan-500 text-white font-semibold py-3 rounded-full hover:from-green-600 hover:to-emerald-400 transition-all duration-300"
+        {/* 2-Column Layout: Left Contact Info (40%), Right Contact Form Workspace (60%) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          {/* Left Column: Contact Methods */}
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-5"
           >
-            Send Message 🚀
-          </button>
-        </form>
+            <ContactInfo />
+          </motion.div>
+
+          {/* Right Column: Contact Form */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-7"
+          >
+            <ContactForm />
+          </motion.div>
+        </div>
       </div>
     </section>
   );
